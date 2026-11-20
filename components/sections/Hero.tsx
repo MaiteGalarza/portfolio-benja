@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import FadeUp from "@/components/ui/FadeUp";
 import PhotoSlot from "@/components/ui/PhotoSlot";
 import { hero, images } from "@/data/content";
+import Image from "next/image";
 
 /** Ocupa exactamente una pantalla en desktop (sin scrollear para verla completa). */
 export default function Hero() {
@@ -42,16 +43,18 @@ export default function Hero() {
         </div>
 
         {/* Foto a sangre: ocupa toda la mitad derecha, de borde a borde */}
-        <div className="clip-in min-h-0" style={{ "--delay": "300ms" } as CSSProperties}>
-          <PhotoSlot
-            shape="none"
-            label="Foto principal"
-            hint="Ocupa toda la columna derecha"
-            src={images.hero}
-            alt="Benjamín Menalled"
-            priority
-            className="h-full w-full"
-          />
+        <div
+  className="clip-in relative min-h-0"
+  style={{ "--delay": "300ms" } as CSSProperties}
+>
+          <Image
+  src={images.hero}
+  alt="Benjamín Menalled"
+  fill
+  priority
+  sizes="(min-width: 1024px) 40vw, 100vw"
+  className="object-cover"
+/>
         </div>
       </div>
     </section>

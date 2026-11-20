@@ -20,16 +20,14 @@ export default function InterAir() {
           </Reveal>
 
           <div className="mt-10 grid grid-cols-3 gap-4">
-            {[0, 1, 2].map((n) => (
-              <Reveal key={n} delay={(n + 1) * 120}>
-                <PhotoSlot
-                  label={`Foto ${n + 1}`}
-                  src={images.interAir}
-                  alt={`Aula de Inter Air ${n + 1}`}
-                  className="h-36 w-full md:h-44"
-                />
-              </Reveal>
-            ))}
+            <Reveal>
+              <PhotoSlot
+              label="InterAir"
+              src={images.interAir}
+              alt="Collage de InterAir"
+              className="h-36 w-full md:h-44"
+              />
+            </Reveal>
           </div>
         </div>
 

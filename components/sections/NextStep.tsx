@@ -1,6 +1,5 @@
 import Runway from "@/components/nextstep/Runway";
 import Stars from "@/components/nextstep/Stars";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { nextStep } from "@/data/content";
 
@@ -13,9 +12,7 @@ export default function NextStep() {
       <Stars />
 
       <div className="relative mx-auto max-w-[1320px] px-6 text-center">
-        <Reveal>
-          <Eyebrow className="text-[var(--bm-ice)] opacity-80">{nextStep.eyebrow}</Eyebrow>
-        </Reveal>
+
         <Reveal delay={100}>
           <h2 className="mt-4 font-display text-[length:clamp(2rem,5.6vw,5.1rem)] leading-[1.05]">
             {nextStep.title}

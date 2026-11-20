@@ -64,9 +64,7 @@ export default function Hunda() {
             />
           </Reveal>
           <div>
-            <Reveal>
-              <Eyebrow className="text-[var(--bm-mint)]">{hunda.team.eyebrow}</Eyebrow>
-            </Reveal>
+             
             <Reveal delay={100}>
               <h3 className="mt-3 font-display text-[length:clamp(2rem,3.4vw,3.2rem)] leading-tight tracking-[-0.02em]">
                 {hunda.team.title}

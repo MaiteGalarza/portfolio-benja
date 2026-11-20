@@ -14,7 +14,7 @@ export const site = {
 
 
 export const images = {
-  hero: "/public/fondos/hero.png",
+  hero: "/fondos/hero.png",
   aboutPortrait: "/perfil.png",
   aboutCollage: "/collages/collage.png",
   hundaMockup: "/collages/collage-hunda.png",
