@@ -11,7 +11,7 @@ export default function InterAir() {
       id="interair"
       className="relative overflow-hidden bg-[linear-gradient(180deg,var(--bm-sky-top)_0%,var(--bm-sky-bottom)_100%)] py-24 text-[var(--bm-navy)] lg:flex lg:min-h-svh lg:items-center"
     >
-      {/* Avioncito con su estela (decorativo, detrás del contenido). Si no lo querés, borrá esta línea. */}
+     
       <PlaneTrail className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" />
 
       <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-16 px-6 lg:grid-cols-[1fr_1.15fr]">

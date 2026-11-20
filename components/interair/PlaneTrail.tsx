@@ -2,13 +2,10 @@
 
 import { useInView } from "@/hooks/useInView";
 
-// Estela (viewBox 1440 x 900): nace abajo a la derecha y termina en el avión, arriba a la izquierda
+
 const TRAIL = "M1440 838 C 1250 790, 1120 650, 960 500 C 840 385, 720 250, 622 130";
 
-/**
- * Línea blanca que se dibuja sola y deja al avioncito arriba, como en el diseño.
- * Es decorativa: va detrás del contenido (absolute) y no cambia el layout.
- */
+
 export default function PlaneTrail({ className = "" }: { className?: string }) {
   const { ref, inView } = useInView<SVGSVGElement>();
 

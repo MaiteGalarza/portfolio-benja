@@ -1,5 +1,5 @@
 // Todo el texto y las rutas de imágenes viven acá.
-// Editás acá y se actualiza en toda la página.
+
 
 export const site = {
   name: "Benjamín Menalled",
@@ -17,9 +17,6 @@ export const site = {
  * 1) Poné tus archivos en la carpeta /public/images (ej: public/images/hero.jpg)
  * 2) Escribí acá la ruta que empieza con "/" (ej: "/images/hero.jpg")
  * Mientras un valor esté vacío ("") se ve el recuadro punteado de reserva.
- *
- * Los collages (aboutCollage y londonCollages) conviene exportarlos como un solo PNG
- * (con fondo transparente) ya armados con las fotos rotadas y los marcos.
  */
 export const images = {
   hero: "",
@@ -40,7 +37,7 @@ export const navLinks = [
   { label: "Sobre mí", href: "#sobre-mi", match: ["sobre-mi"] },
 ];
 
-// ids de las secciones, en orden, para marcar el link activo del navbar
+
 export const sectionIds = [
   "inicio",
   "sobre-mi",
@@ -72,7 +69,6 @@ export const about = {
 export const hunda = {
   logo: "hunda.",
   eyebrow: "Proyecto destacado · ORT",
-  // cada elemento es una línea del título
   title: ["Diseño UX/UI", "en hunda"],
   text: "En el colegio, con Brigitte Blau y Maite Galarza, creamos hunda: una plataforma para conseguir prótesis impresas en 3D para perros. Yo me encargo del diseño UX/UI, desde la landing hasta el dashboard.",
   link: { label: "Conocé hunda en @hunda_ok", href: "https://instagram.com/hunda_ok" },
@@ -87,7 +83,6 @@ export const english = {
   title: "Inglés",
   years: "3 años",
   institute: "en Webster Institute",
-  // bold: true = va en negrita
   text: [
     { text: "Antes estudié en otro instituto llamado " },
     { text: "ITESL", bold: true },
@@ -106,8 +101,8 @@ export const english = {
     { code: "C1", note: "Advanced (CAE) preparándome" },
     { code: "C2" },
   ],
-  reachedIndex: 3, // B2
-  targetIndex: 4, // C1
+  reachedIndex: 3, 
+  targetIndex: 4, 
 };
 
 export const london = {
@@ -131,7 +126,6 @@ export const london = {
 };
 
 export const interAir = {
-  eyebrow: "Curso de check-in y auxiliar de aeropuerto",
   title: "Inter Air",
   text: "Durante tres meses, de diciembre de 2025 a marzo de 2026, aprendí cómo funciona un aeropuerto por dentro: check-in, embarque, atención al pasajero, seguridad y equipaje. Las clases eran en el centro, cerca de las oficinas de las aerolíneas, en un aula llena de maquetas y avioncitos. Fue mi primer paso en el mundo aeronáutico y me dejó un certificado y, sobre todo, contactos en la aviación.",
   pass: {
