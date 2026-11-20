@@ -1,6 +1,5 @@
 import BoardingPass from "@/components/interair/BoardingPass";
 import PlaneTrail from "@/components/interair/PlaneTrail";
-import Eyebrow from "@/components/ui/Eyebrow";
 import PhotoSlot from "@/components/ui/PhotoSlot";
 import Reveal from "@/components/ui/Reveal";
 import { images, interAir } from "@/data/content";
@@ -35,9 +34,6 @@ export default function InterAir() {
         </div>
 
         <div>
-          <Reveal>
-            <Eyebrow className="text-[var(--bm-teal)]">{interAir.eyebrow}</Eyebrow>
-          </Reveal>
           <Reveal delay={100}>
             <h2 className="mt-3 font-display text-[length:clamp(3.5rem,9.3vw,8.4rem)] leading-none tracking-[-0.05em]">
               {interAir.title}
