@@ -1,13 +1,10 @@
 import Image from "next/image";
 
 type PhotoSlotProps = {
-  /** Qué va en este espacio (solo se ve en el recuadro de reserva). */
   label: string;
   hint?: string;
-  /** Ruta de la imagen (ej: "/images/hero.jpg"). Si está vacía se ve el recuadro punteado. */
   src?: string;
   alt?: string;
-  /** cover = llena el espacio recortando · contain = se ve entera (ideal para collages en PNG) */
   fit?: "cover" | "contain";
   shape?: "rect" | "circle" | "arch" | "none";
   priority?: boolean;

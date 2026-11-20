@@ -15,14 +15,14 @@ export const site = {
 
 export const images = {
   hero: "/public/fondos/hero.png",
-  aboutPortrait: "/public/perfil.png",
-  aboutCollage: "/public/collages/collage.png",
-  hundaMockup: "/public/collages/hunda-collage.png",
-  hundaTeam: "/public/hundagrupo.png",
-  londonBackground: "/public/fondos/ala atardecer.png",
-  londonCollages: ["/public/londres/collage-londres1", "/public/londres/collage-londres2", "/public/londres/collage-londres3", "/public/londres/collage-londres4"],
-  interAir: "/public/collages/collage-interair.png",
-  contactBackground: "/public/fondos/ala nubes.png",
+  aboutPortrait: "/perfil.png",
+  aboutCollage: "/collages/collage.png",
+  hundaMockup: "/collages/hunda-collage.png",
+  hundaTeam: "/hundagrupo.png",
+  londonBackground: "/fondos/ala atardecer.png",
+  londonCollages: ["/londres/collage-londres1", "/londres/collage-londres2", "/londres/collage-londres3", "/londres/collage-londres4"],
+  interAir: "/collages/collage-interair.png",
+  contactBackground: "/fondos/ala nubes.png",
 };
 
 export const navLinks = [
