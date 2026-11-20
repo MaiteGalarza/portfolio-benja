@@ -14,14 +14,15 @@ export default function Contact() {
       className="relative min-h-[100svh] overflow-hidden bg-[var(--bm-navy)] text-white"
     >
       {/* Foto de fondo: ala del avión */}
-      <PhotoSlot
-        shape="none"
-        label="Foto de fondo (ala del avión)"
-        hint="Ocupa toda la sección"
-        src={images.contactBackground}
-        alt="Ala de un avión sobre las nubes"
-        className="absolute inset-0 h-full w-full"
-      />
+      <div className="absolute inset-0 z-0">
+  <PhotoSlot
+    shape="none"
+    label="Foto de fondo"
+    src={images.contactBackground}
+    alt="Ala de un avión sobre las nubes"
+    className="h-full w-full"
+  />
+</div>
       <div
         className="absolute inset-0"
         style={{ background: "linear-gradient(to top, rgba(14,42,68,0.55), transparent 50%)" }}

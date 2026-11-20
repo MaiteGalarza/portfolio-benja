@@ -19,16 +19,14 @@ export default function InterAir() {
             <BoardingPass {...interAir.pass} />
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-3 gap-4">
-            <Reveal>
-              <PhotoSlot
-              label="InterAir"
-              src={images.interAir}
-              alt="Collage de InterAir"
-              className="h-36 w-full md:h-44"
-              />
-            </Reveal>
-          </div>
+          <div className="mt-10 flex w-full justify-center">
+  <PhotoSlot
+    label="InterAir"
+    src={images.interAir}
+    alt="Collage de InterAir"
+    className="h-64 w-full max-w-[520px] md:h-80"
+  />
+</div>
         </div>
 
         <div>
