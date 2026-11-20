@@ -12,22 +12,17 @@ export const site = {
   },
 };
 
-/**
- * IMÁGENES
- * 1) Poné tus archivos en la carpeta /public/images (ej: public/images/hero.jpg)
- * 2) Escribí acá la ruta que empieza con "/" (ej: "/images/hero.jpg")
- * Mientras un valor esté vacío ("") se ve el recuadro punteado de reserva.
- */
+
 export const images = {
-  hero: "",
-  aboutPortrait: "",
-  aboutCollage: "",
-  hundaMockup: "",
-  hundaTeam: "",
-  londonBackground: "",
-  londonCollages: ["", "", "", ""],
-  interAir: ["", "", ""],
-  contactBackground: "",
+  hero: "/public/fondos/hero.png",
+  aboutPortrait: "/public/perfil.png",
+  aboutCollage: "/public/collages/collage.png",
+  hundaMockup: "/public/collages/hunda-collage.png",
+  hundaTeam: "/public/hundagrupo.png",
+  londonBackground: "/public/fondos/ala atardecer.png",
+  londonCollages: ["/public/londres/collage-londres1", "/public/londres/collage-londres2", "/public/londres/collage-londres3", "/public/londres/collage-londres4"],
+  interAir: "/public/collages/collage-interair.png",
+  contactBackground: "/public/fondos/ala nubes.png",
 };
 
 export const navLinks = [
