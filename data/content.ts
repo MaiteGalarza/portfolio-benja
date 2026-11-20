@@ -17,10 +17,10 @@ export const images = {
   hero: "/public/fondos/hero.png",
   aboutPortrait: "/perfil.png",
   aboutCollage: "/collages/collage.png",
-  hundaMockup: "/collages/hunda-collage.png",
+  hundaMockup: "/collages/collage-hunda.png",
   hundaTeam: "/hundagrupo.png",
   londonBackground: "/fondos/ala atardecer.png",
-  londonCollages: ["/londres/collage-londres1", "/londres/collage-londres2", "/londres/collage-londres3", "/londres/collage-londres4"],
+  londonCollages: ["/londres/collage-londres1.png", "/londres/collage-londres2.png", "/londres/collage-londres3.png", "/londres/collage-londres4.png"],
   interAir: "/collages/collage-interair.png",
   contactBackground: "/fondos/ala nubes.png",
 };
