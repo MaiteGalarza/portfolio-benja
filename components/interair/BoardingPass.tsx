@@ -1,37 +1,29 @@
 type BoardingPassProps = {
   airline: string;
   course: string;
-  from: string;
-  to: string;
-  code: string;
+  dates: string;
+  badge: string;
 };
 
-/** Tarjeta de embarque colgada que se balancea. */
-export default function BoardingPass({ airline, course, from, to, code }: BoardingPassProps) {
+/** Tarjeta colgada que se balancea. */
+export default function BoardingPass({ airline, course, dates, badge }: BoardingPassProps) {
   return (
     <div className="sway mx-auto w-64">
       {/* hilo */}
-      <div className="mx-auto h-20 w-px bg-white/70" />
+      <div className="mx-auto h-20 w-px bg-[var(--bm-navy)]" />
 
-      <div className="relative rounded-2xl bg-white p-5 text-[var(--bm-navy)] shadow-2xl">
+      <div className="relative rounded-3xl bg-white p-5 text-center text-[var(--bm-navy)] shadow-2xl">
         {/* agujero */}
-        <span className="absolute left-1/2 top-2 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--bm-sky)]" />
+        <span className="absolute left-1/2 top-3 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-[var(--bm-navy)] bg-[var(--bm-sky-top)]" />
 
-        <div className="mt-3 flex items-baseline justify-between">
-          <span className="font-display text-xl font-extrabold tracking-tight">{airline}</span>
-          <span className="text-[10px] font-semibold uppercase tracking-widest opacity-50">Boarding pass</span>
-        </div>
+        <p className="mt-5 font-display text-2xl tracking-[-0.04em]">{airline}</p>
+        <p className="mt-2 text-[10px] font-semibold uppercase leading-snug tracking-[0.18em] text-[var(--bm-teal)]">
+          {course}
+        </p>
+        <p className="mt-3 text-xs font-medium">{dates}</p>
+        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--bm-teal)]">{badge}</p>
 
-        <p className="mt-4 text-xs font-semibold uppercase leading-snug tracking-wider">{course}</p>
-
-        <div className="mt-4 flex items-center justify-between text-sm font-bold">
-          <span>{from}</span>
-          <span aria-hidden>→</span>
-          <span>{to}</span>
-        </div>
-
-        <div className="barcode mt-5 h-12 w-full" />
-        <p className="mt-2 text-center text-[10px] font-semibold tracking-[0.3em] opacity-60">{code}</p>
+        <div className="barcode mt-3 h-10 w-full" />
       </div>
     </div>
   );

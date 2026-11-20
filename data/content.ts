@@ -1,5 +1,5 @@
-// Todo el texto del portfolio vive acá. Editás acá y se actualiza en toda la página.
-// (Copié los textos de la captura: revisalos, sobre todo mails, links y fechas.)
+// Todo el texto y las rutas de imágenes viven acá.
+// Editás acá y se actualiza en toda la página.
 
 export const site = {
   name: "Benjamín Menalled",
@@ -10,6 +10,27 @@ export const site = {
     label: "linkedin.com/in/benjaminmenalled",
     href: "https://linkedin.com/in/benjaminmenalled",
   },
+};
+
+/**
+ * IMÁGENES
+ * 1) Poné tus archivos en la carpeta /public/images (ej: public/images/hero.jpg)
+ * 2) Escribí acá la ruta que empieza con "/" (ej: "/images/hero.jpg")
+ * Mientras un valor esté vacío ("") se ve el recuadro punteado de reserva.
+ *
+ * Los collages (aboutCollage y londonCollages) conviene exportarlos como un solo PNG
+ * (con fondo transparente) ya armados con las fotos rotadas y los marcos.
+ */
+export const images = {
+  hero: "",
+  aboutPortrait: "",
+  aboutCollage: "",
+  hundaMockup: "",
+  hundaTeam: "",
+  londonBackground: "",
+  londonCollages: ["", "", "", ""],
+  interAir: ["", "", ""],
+  contactBackground: "",
 };
 
 export const navLinks = [
@@ -36,25 +57,25 @@ export const hero = {
   lastName: "Menalled",
   tagline: "Diseñador UX/UI. Me preparo para trabajar en aviación y eventos.",
   intro:
-    "Soy estudiante de ORT Argentina, estudio inglés hace 3 años y me formé en check-in y atención en aeropuertos con Inter Air. Me mueven los viajes, la música en vivo y conectar gente de todo el mundo.",
+    "Soy estudiante de ORT Argentina. Diseño la experiencia de hunda, estudio inglés hace 3 años y me formé en check-in y atención en aeropuertos con Inter Air. Me mueven los viajes, la música en vivo y conocer gente de todo el mundo.",
 };
 
 export const about = {
   eyebrow: "01 — Escuela Técnica ORT Belgrano · TIC",
   title: "Sobre mí",
   paragraphs: [
-    "Soy alumno de la Escuela Técnica ORT Belgrano, donde hice todo el secundario, y estoy terminando la especialidad TIC (Tecnologías de la Información y la Comunicación). Me gusta estar en movimiento, conocer gente y descubrir ambientes distintos; por eso me atraen los proyectos y entornos dinámicos.",
-    "En el colegio trabajé en varios proyectos en equipo, dentro y fuera del aula. Desde chico me atrae el mundo de la aviación y los viajes, y también todo lo relacionado con los eventos, recitales, producciones audiovisuales y el arte en general.",
-    "Todavía estoy descubriendo mi camino, pero tengo claro que quiero seguir en movimiento: participar en proyectos y eventos, conocer distintas formas de trabajar y aprovechar oportunidades para explorar el mundo y conectar con personas de todo tipo.",
+    "Soy alumno de la Escuela Técnica ORT Belgrano, donde hice tanto el primario como el secundario, y estoy terminando la especialidad TIC (Tecnologías de la Información y la Comunicación). Me gusta estar en movimiento, conocer gente y descubrir ambientes distintos, por eso me atraen los proyectos y entornos dinámicos. En el colegio trabajé en varios proyectos en equipo, dentro y fuera del aula.",
+    "Desde chico me atrae el mundo de la aviación y los viajes, y también todo lo relacionado a los eventos, recitales, cine, producciones audiovisuales y el arte en general. Todavía estoy descubriendo mi camino, pero tengo claro que quiero seguir en movimiento: participar en proyectos y eventos, conocer distintas formas de trabajar y aprovechar oportunidades para explorar el mundo y conectar con personas de distintas partes del mundo.",
   ],
 };
 
 export const hunda = {
   logo: "hunda.",
   eyebrow: "Proyecto destacado · ORT",
-  title: "Diseño UX/UI",
-  text: "En el colegio, con Brigitte y Maite, creamos hunda, una plataforma para conseguir prótesis impresas en 3D para perros. Yo me encargo del diseño UX/UI, desde la landing hasta el dashboard.",
-  link: { label: "Conocé hunda en @hunda_ok_", href: "https://instagram.com/hunda_ok_" },
+  // cada elemento es una línea del título
+  title: ["Diseño UX/UI", "en hunda"],
+  text: "En el colegio, con Brigitte Blau y Maite Galarza, creamos hunda: una plataforma para conseguir prótesis impresas en 3D para perros. Yo me encargo del diseño UX/UI, desde la landing hasta el dashboard.",
+  link: { label: "Conocé hunda en @hunda_ok", href: "https://instagram.com/hunda_ok" },
   team: {
     eyebrow: "El equipo",
     title: "Brigitte, Maite y yo.",
@@ -66,8 +87,17 @@ export const english = {
   title: "Inglés",
   years: "3 años",
   institute: "en Webster Institute",
-  text: "Antes estudié en otro instituto llamado ITESL y hace 3 años estoy en Webster Institute. Ahí aprobé el First Certificate (B2) de Cambridge y ahora me estoy preparando para el Advanced (C1).",
-  scaleLabel: "Nivel en Cambridge",
+  // bold: true = va en negrita
+  text: [
+    { text: "Antes estudié en otro instituto llamado " },
+    { text: "ITESL", bold: true },
+    { text: " y hace 3 años estoy en " },
+    { text: "Webster Institute", bold: true },
+    {
+      text: ". Ahí aprobé el First Certificate (B2) de Cambridge y ahora me estoy preparando para el Advanced (C1).",
+    },
+  ],
+  scaleLabel: "Niveles de Cambridge",
   levels: [
     { code: "A1" },
     { code: "A2" },
@@ -82,38 +112,41 @@ export const english = {
 
 export const london = {
   title: "LONDRES",
-  eyebrow: "Intercambio de estudios · 2 semanas",
+  caption: "Intercambio de estudios · 2 semanas",
+  route: {
+    from: { code: "BUE", city: "Buenos Aires" },
+    to: { code: "LHR", city: "Londres" },
+  },
   stats: [
-    { type: "count", to: 11100, label: "km de vuelo", suffix: " km" },
-    { type: "count", to: 2, label: "semanas", suffix: "" },
-    { type: "text", value: "Earlscliffe", label: "la escuela" },
+    { type: "count", to: 11100, suffix: " km", label: "BUE → LHR" },
+    { type: "count", to: 2, suffix: " semanas", label: "de intercambio" },
+    { type: "text", value: "Earlscliffe", label: "donde estudié" },
   ],
   story: [
-    "Fue un viaje de intercambio de estudios a Inglaterra. Durante dos semanas estudié en Earlscliffe, una escuela en Folkestone, y conviví con chicos de otros países. Desde el primer día el inglés dejó de ser una materia y pasó a ser el idioma para pedir algo, hacer amigos y entender un chiste. Al principio cuesta, pero a los pocos días ya no lo pensaba: lo hablaba, simplemente.",
-    "Había clases de distintos cursos y cada uno elegía el suyo. Yo elegí Breaking Digital, relacionado con los medios de comunicación: armábamos programas de radio, revistas y diarios como si fuéramos un equipo de prensa. Me gustó mucho porque mezclaba el inglés con lo que me interesa: comunicar y contar historias.",
-    "Además de las clases, había actividades pensadas para que conozcamos el lugar. Algunos días fuimos a Londres: el Big Ben, el Tower Bridge de día y de noche, el subte. Cada salida era una excusa para practicar, preguntar y conocer gente nueva.",
-    "Mirándolo ahora, ese viaje me sirvió para mucho más que el idioma: me animó a hablar en inglés todo el día, a entenderme con gente de otras culturas y a adaptarme rápido a un lugar nuevo, lejos de casa. Justo lo que quiero hacer en el futuro: trabajar en aviación y en eventos, rodeado de gente de todo el mundo.",
+    "Fue un viaje de intercambio de estudios a Inglaterra. Durante dos semanas estudié en Earlscliffe, una escuela en Folkestone, una ciudad chica sobre la costa, y conviví con chicos de otros países. Desde el primer día el inglés dejó de ser una materia y pasó a ser el idioma para todo: para pedir algo, para hacer amigos, para entender un chiste o para organizar un plan. Al principio cuesta, pero a los pocos días ya no lo pensás tanto y simplemente hablás.",
+    "Había clases de distintos cursos y cada uno elegía el suyo. Yo elegí Breaking Digital, que estaba relacionado con los medios de comunicación: armábamos programas de radio, revistas y diarios, como si fuéramos un equipo de prensa. Me gustó mucho porque mezclaba el inglés con algo que me interesa, que es comunicar y contar historias. Aprendí muchísimo vocabulario, sobre todo del que no aparece en los libros, y a trabajar en grupo con chicos que hablaban otros idiomas.",
+    "Además de las clases, había actividades pensadas para que nos mezcláramos con chicos de otros países, y nos guiaban para recorrer y conocer la ciudad. Algunos días íbamos a Londres: el Big Ben, el Tower Bridge de día y de noche, el subte/tren lleno de gente. Cada salida era una excusa para practicar, preguntar, perderse un poco y conocer gente nueva.",
+    "Mirándolo ahora, ese viaje me sirvió para mucho más que el idioma. Me animé a hablar en inglés todo el día, a entenderme con gente de otras culturas y a adaptarme rápido a un lugar nuevo, lejos de casa. Justamente las cosas que me imagino haciendo en el futuro: trabajar en aviación y en eventos, rodeado de gente de todo el mundo.",
   ],
 };
 
 export const interAir = {
-  eyebrow: "Curso de check-in y análisis de aeropuerto",
+  eyebrow: "Curso de check-in y auxiliar de aeropuerto",
   title: "Inter Air",
-  text: "Durante tres meses, de diciembre de 2025 a marzo de 2026, aprendí cómo funciona un aeropuerto por dentro: check-in, embarque, atención al pasajero, seguridad y equipaje. Las clases eran en un aula llena de maquetas y aviones. Fue mi primer contacto real con el mundo aeronáutico y me dejó un certificado y muchas ganas de seguir.",
+  text: "Durante tres meses, de diciembre de 2025 a marzo de 2026, aprendí cómo funciona un aeropuerto por dentro: check-in, embarque, atención al pasajero, seguridad y equipaje. Las clases eran en el centro, cerca de las oficinas de las aerolíneas, en un aula llena de maquetas y avioncitos. Fue mi primer paso en el mundo aeronáutico y me dejó un certificado y, sobre todo, contactos en la aviación.",
   pass: {
     airline: "INTER AIR",
-    course: "Check-in y atención de aeropuerto",
-    from: "DIC 2025",
-    to: "MAR 2026",
-    code: "BM-2026",
+    course: "Check-in y auxiliar de aeropuerto",
+    dates: "DIC 2025 → MAR 2026",
+    badge: "Certificado ✓",
   },
 };
 
 export const nextStep = {
   eyebrow: "Próximo destino",
   title: "Lic. Gestión Aeroportuaria",
-  meta: "Universidad Provincial de Ezeiza · Barrio Uno · 4 años",
-  text: "Cuando termine el colegio voy a estudiar la Licenciatura en Gestión Aeroportuaria en la UPE. Es una carrera de 4 años que junta lo que me gusta: la aviación, los aeropuertos, la coordinación y la administración. Con el tiempo voy a ir viendo si es lo que quiero o si prefiero otro camino, pero hoy mi próximo destino es este.",
+  meta: "Universidad Provincial de Ezeiza, Barrio Uno · 4 años",
+  text: "Cuando termine el colegio voy a estudiar la Licenciatura en Gestión Aeroportuaria en la UPE. Es una carrera de 4 años que junta todo lo que me gusta: los aeropuertos, la aviación, las finanzas, la coordinación y la administración, y espero que me abra muchas puertas. Por ahora es la carrera que tengo en mente; con el tiempo voy a ir viendo si es lo que más me gusta o si prefiero otro camino, pero hoy mi próximo destino es este.",
 };
 
 export const contact = {

@@ -1,31 +1,37 @@
 import Eyebrow from "@/components/ui/Eyebrow";
 import PhotoSlot from "@/components/ui/PhotoSlot";
 import Reveal from "@/components/ui/Reveal";
-import { about } from "@/data/content";
+import { about, images } from "@/data/content";
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="bg-[var(--bm-cream)] py-24 text-[var(--bm-navy)]">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-[340px_1fr] lg:gap-20">
+    <section id="sobre-mi" className="bg-[var(--bm-cream)] pb-24 pt-28 text-[var(--bm-navy)] lg:pt-36">
+      <div className="mx-auto max-w-[1360px] px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[460px_1fr] lg:gap-24">
           <Reveal dir="scale">
-            {/* TODO: foto de perfil */}
-            <PhotoSlot shape="circle" label="Foto de perfil" className="mx-auto w-64 lg:w-full" />
+            <PhotoSlot
+              shape="arch"
+              label="Foto de perfil"
+              hint="Recuadro redondeado (arco)"
+              src={images.aboutPortrait}
+              alt="Benjamín en el patio de un edificio"
+              className="mx-auto aspect-[4/5] w-full max-w-[460px]"
+            />
           </Reveal>
 
           <div>
             <Reveal>
-              <Eyebrow>{about.eyebrow}</Eyebrow>
+              <Eyebrow className="text-[var(--bm-teal)]">{about.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={100}>
-              <h2 className="mt-3 font-display text-6xl font-extrabold text-[var(--bm-blue)] md:text-8xl">
+              <h2 className="mt-4 font-display text-[length:clamp(3.5rem,8.3vw,7.5rem)] leading-none tracking-[-0.06em]">
                 {about.title}
               </h2>
             </Reveal>
-            <div className="mt-8 max-w-2xl space-y-4">
+            <div className="mt-8 max-w-[44rem] space-y-5">
               {about.paragraphs.map((p, i) => (
                 <Reveal key={i} delay={150 + i * 120}>
-                  <p className="text-sm leading-7 md:text-base">{p}</p>
+                  <p className="text-[15px] leading-7 md:text-[17px] md:leading-8">{p}</p>
                 </Reveal>
               ))}
             </div>
@@ -33,11 +39,15 @@ export default function About() {
         </div>
 
         <Reveal className="mt-20">
-          {/* TODO: collage de fotos (el grande, con fotos sueltas rotadas) */}
+          {/* Collage grande de fotos sueltas con marco */}
           <PhotoSlot
+            shape="none"
+            fit="contain"
             label="Collage de fotos"
-            hint="Acá va tu collage de fotos sueltas"
-            className="h-[420px] w-full md:h-[620px]"
+            hint="Acá va tu collage (ideal: un PNG con fondo transparente)"
+            src={images.aboutCollage}
+            alt="Collage de fotos de viajes, recitales y momentos"
+            className="aspect-[6/5] w-full rounded-2xl"
           />
         </Reveal>
       </div>

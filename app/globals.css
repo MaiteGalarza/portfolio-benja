@@ -1,27 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --bm-navy: #0b2147;
-  --bm-navy-deep: #07142e;
-  --bm-blue: #0d2f6e;
-  --bm-cream: #f6eddb;
-  --bm-brown: #3b2518;
-  --bm-sky: #bcd7f2;
-  --bm-accent: #f4a940;
+  /* Colores por sección (en orden): hero, sobre mí, hunda, inglés, londres, inter air, próximo destino, cierre */
+  --bm-navy: #0e2a44; /* hero · londres · cierre */
+  --bm-cream: #f5eedc; /* sobre mí */
+  --bm-brown: #33231a; /* hunda */
+  --bm-teal: #2e6676; /* inglés */
+  --bm-sky-top: #7fb0ce; /* inter air (arriba) */
+  --bm-sky-bottom: #d6e6f0; /* inter air (abajo) */
+
+  /* Apoyo */
+  --bm-ice: #c9dceb;
+  --bm-mint: #86d9a8;
+  --bm-light: #ffe7a0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* Las animaciones que entran desde un costado no deben ensanchar la página en el celular */
+html,
 body {
-  background: var(--bm-navy-deep);
-  color: var(--bm-cream);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bm-navy);
+  color: #fff;
   font-family: var(--font-body), system-ui, sans-serif;
 }
 
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 /* ───────── Espacios para fotos ───────── */
@@ -102,11 +115,9 @@ body {
 @keyframes clip-in {
   from {
     clip-path: inset(0 0 100% 0);
-    transform: scale(1.06);
   }
   to {
     clip-path: inset(0 0 0 0);
-    transform: scale(1);
   }
 }
 .clip-in {
@@ -115,19 +126,6 @@ body {
 }
 
 /* ───────── Movimiento continuo ───────── */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-.float-slow {
-  animation: float 7s ease-in-out infinite;
-}
-
 @keyframes sway {
   0%,
   100% {
@@ -142,23 +140,46 @@ body {
   animation: sway 5s ease-in-out infinite;
 }
 
-@keyframes ping-soft {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
   }
 }
-.pulse-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 2px solid var(--bm-cream);
-  animation: ping-soft 1.8s ease-out infinite;
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.star {
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ───────── Línea punteada (tramo B2 → C1 del inglés) ───────── */
+.dotted-line {
+  height: 4px;
+  background-image: radial-gradient(circle, #fff 1.8px, transparent 2.3px);
+  background-size: 12px 4px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* ───────── Línea que se dibuja sola (cierre) ───────── */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+.draw-path.is-drawn {
+  stroke-dashoffset: 0;
 }
 
 /* ───────── Código de barras del boarding pass ───────── */
@@ -174,53 +195,23 @@ body {
   );
 }
 
-/* ───────── Pista de aterrizaje (NextStep) ───────── */
-.runway-scene {
-  perspective: 520px;
-  overflow: hidden;
+/* ───────── Pista de aterrizaje (próximo destino) ───────── */
+.runway-asphalt {
+  clip-path: polygon(47.5% 0, 52.5% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, #1a2431, #212d3d);
 }
-.runway-plane {
-  position: absolute;
-  left: 50%;
-  bottom: -35%;
-  width: 72%;
-  height: 230%;
-  transform: translateX(-50%) rotateX(68deg);
-  transform-origin: bottom center;
-  background: linear-gradient(to top, #1b2233, #0e1424);
-  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.12);
-}
-@keyframes runway-move {
-  from {
-    background-position-y: 0;
+@keyframes light-chase {
+  0%,
+  100% {
+    opacity: 0.35;
   }
-  to {
-    background-position-y: 120px;
+  18% {
+    opacity: 1;
   }
 }
-.runway-center {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2.2%;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(to bottom, #f6eddb 0 60px, transparent 60px 120px);
-  animation: runway-move 0.9s linear infinite;
-}
-.runway-edge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1.4%;
-  background: repeating-linear-gradient(to bottom, #f4a940 0 14px, transparent 14px 60px);
-  animation: runway-move 0.9s linear infinite;
-}
-.runway-edge.left {
-  left: 3%;
-}
-.runway-edge.right {
-  right: 3%;
+.approach-light {
+  animation: light-chase 2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
 /* ───────── Accesibilidad: sin movimiento ───────── */
@@ -231,6 +222,10 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .draw-path {
+    stroke-dashoffset: 0;
     transition: none;
   }
   *,

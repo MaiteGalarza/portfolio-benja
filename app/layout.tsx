@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Archivo_Black, Figtree } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+// Tipografías: si usás otras, cambialas SOLO acá (los nombres de las variables no se tocan).
+const display = Archivo_Black({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-display",
 });
 
-const body = DM_Sans({
+const body = Figtree({
   subsets: ["latin"],
   variable: "--font-body",
 });
 
 export const metadata: Metadata = {
   title: "Benjamín Menalled — Portfolio",
-  description:
-    "Diseñador UX/UI. Me preparo para trabajar en aviación y eventos.",
+  description: "Diseñador UX/UI. Me preparo para trabajar en aviación y eventos.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
